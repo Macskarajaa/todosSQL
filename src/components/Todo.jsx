@@ -1,7 +1,7 @@
 import React from "react";
 //import { todosData } from "../data";
 import { useState } from "react";
-import { ListGroup, ListGroupItem, Spinner } from "reactstrap";
+import { Button, ListGroup, ListGroupItem, Spinner } from "reactstrap";
 import { FaTrash } from "react-icons/fa";
 import { IoCheckmarkDoneCircle } from "react-icons/io5";
 import { NewTodo } from "./NewTodo";
@@ -11,7 +11,7 @@ import { addTodo, deleteTodo, getTodos, setDone } from "../utils";
 
 
 
-export const Todo = () => {
+export const Todo = ({Setisloggedin}) => {
   const [todos, setTodos] = useState(null);
 
 console.log(todos);
@@ -59,6 +59,9 @@ const handleDone = async (id) => {
 
 }
 
+
+
+
   return (
     <div>
       <NewTodo handleAdd={handleAdd} />
@@ -78,7 +81,10 @@ const handleDone = async (id) => {
        
         
       </ListGroup>
-      <TodosSummary todos={todos}/>
+      <TodosSummary todos={todos} />
+      
+         <Button onClick={()=>Setisloggedin(false)} style={{position:"fixed", top:"5px", right:"5px"}} color='primary'> Logout
+            </Button>
     </div>
   );
 };
